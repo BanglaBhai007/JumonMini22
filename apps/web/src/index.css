@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Outfit", sans-serif;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --primary: 16 100% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 25 95% 70%;
+    --secondary-foreground: 0 0% 10%;
+    --accent: 16 100% 55%;
+    --accent-foreground: 0 0% 100%;
+    --muted: 25 20% 95%;
+    --muted-foreground: 0 0% 40%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --border: 25 30% 90%;
+    --input: 25 30% 90%;
+    --ring: 16 100% 60%;
+    --radius: 0.75rem;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Header Specific Tokens for Retro Orange Vibe */
+    --header-bg-start: 16 100% 50%;
+    --header-bg-end: 30 100% 50%;
+    --header-text: 0 0% 100%;
+    --glass-blur: 8px;
+  }
+  
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 0 0% 95%;
+    --primary: 16 100% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 25 95% 70%;
+    --secondary-foreground: 0 0% 10%;
+    --accent: 16 100% 55%;
+    --accent-foreground: 0 0% 100%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 16 100% 60%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Header Specific Tokens */
+    --header-bg-start: 16 90% 40%;
+    --header-bg-end: 25 90% 40%;
+    --header-text: 0 0% 100%;
+    --glass-blur: 8px;
+  }
+}
+
+@layer utilities {
+  .font-bubble {
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  .text-shadow-retro {
+    text-shadow: 2px 3px 0px rgba(0,0,0,1), 4px 6px 0px rgba(0,0,0,0.3);
+  }
+
+  .text-shadow-retro-alt {
+    text-shadow: 2px 3px 0px rgba(255,255,255,1), 4px 6px 0px rgba(0,0,0,0.3);
+  }
+
+  .smooth-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 font-semibold rounded-lg px-6 py-3 smooth-transition active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/90 font-semibold rounded-lg px-6 py-3 smooth-transition active:scale-95;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring text-foreground bg-background;
+  }
+}
