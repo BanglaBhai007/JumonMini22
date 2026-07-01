@@ -2,15 +2,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, Search, ShoppingCart, X } from 'lucide-react';
-import { useCart } from '@/hooks/useCart';
+import { useCartItemCount } from '@/hooks/useCartItemCount';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Header = ({ onCartOpen }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { cartItems } = useCart();
-  
-  const cartItemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const cartItemCount = useCartItemCount();
   const brandName = "MiniJoyShopBD".split('');
 
   const renderRetroLogoText = () => (

@@ -2,13 +2,13 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Helmet } from 'react-helmet';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { getProduct, getProductQuantities } from '@/api/EcommerceApi';
+import { getProduct } from '@/api/EcommerceApi';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/hooks/useCart';
 import { useToast } from '@/hooks/use-toast';
 import { ShoppingCart, Loader2, ArrowLeft, CheckCircle, Minus, Plus, XCircle, ChevronLeft, ChevronRight } from 'lucide-react';
-
-const placeholderImage = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMzc0MTUxIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzlDQTNBRiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPk5vIEltYWdlPC90ZXh0Pgo8L3N2Zz4K";
+import { PLACEHOLDER_IMAGE } from '@/lib/constants';
+import { fetchAndMergeInventory } from '@/lib/inventoryUtils';
 
 function ProductDetailPage() {
   const { id } = useParams();
@@ -81,23 +81,10 @@ function ProductDetailPage() {
         const fetchedProduct = await getProduct(id);
 
         try {
-          const quantitiesResponse = await getProductQuantities({
-            fields: 'inventory_quantity',
-            product_ids: [fetchedProduct.id]
-          });
-
-          const variantQuantityMap = new Map();
-          quantitiesResponse.variants.forEach(variant => {
-            variantQuantityMap.set(variant.id, variant.inventory_quantity);
-          });
-
-          const productWithQuantities = {
-            ...fetchedProduct,
-            variants: fetchedProduct.variants.map(variant => ({
-              ...variant,
-              inventory_quantity: variantQuantityMap.get(variant.id) ?? variant.inventory_quantity
-            }))
-          };
+          const [productWithQuantities] = await fetchAndMergeInventory(
+            [fetchedProduct],
+            [fetchedProduct.id]
+          );
 
           setProduct(productWithQuantities);
 
@@ -164,7 +151,7 @@ function ProductDetailPage() {
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="relative">
             <div className="relative overflow-hidden rounded-lg shadow-2xl h-96 md:h-[500px]">
               <img
-                src={!currentImage?.url ? placeholderImage : currentImage.url}
+                src={!currentImage?.url ? PLACEHOLDER_IMAGE : currentImage.url}
                 alt={product.title}
                 className="w-full h-full object-cover"
               />
@@ -221,7 +208,7 @@ function ProductDetailPage() {
                     }`}
                   >
                     <img
-                      src={!image.url ? placeholderImage : image.url}
+                      src={!image.url ? PLACEHOLDER_IMAGE : image.url}
                       alt={`${product.title} ${index + 1}`}
                       className="w-full h-full object-cover"
                     />

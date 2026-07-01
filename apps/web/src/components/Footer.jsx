@@ -1,7 +1,8 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, MessageCircle, Facebook, CreditCard, Truck, Shield, Headphones } from 'lucide-react';
+import { Phone, MessageCircle, Facebook } from 'lucide-react';
+import { TRUST_BADGES, PAYMENT_METHODS } from '@/lib/constants';
 
 const Footer = () => {
   return (
@@ -80,40 +81,26 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-bold mb-4 text-primary">Payment Methods</h3>
             <div className="grid grid-cols-2 gap-2 mb-4">
-              <div className="bg-white/10 rounded-lg p-2 text-center text-xs font-semibold">
-                bKash
-              </div>
-              <div className="bg-white/10 rounded-lg p-2 text-center text-xs font-semibold">
-                Nagad
-              </div>
-              <div className="bg-white/10 rounded-lg p-2 text-center text-xs font-semibold">
-                Card
-              </div>
-              <div className="bg-white/10 rounded-lg p-2 text-center text-xs font-semibold">
-                Bank
-              </div>
+              {PAYMENT_METHODS.map((method) => (
+                <div key={method.name} className="bg-white/10 rounded-lg p-2 text-center text-xs font-semibold">
+                  {method.name}
+                </div>
+              ))}
             </div>
           </div>
         </div>
 
         <div className="border-t border-gray-700 pt-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            <div className="flex flex-col items-center text-center">
-              <Truck className="h-8 w-8 text-primary mb-2" />
-              <span className="text-sm font-semibold">Cash On Delivery</span>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <Shield className="h-8 w-8 text-primary mb-2" />
-              <span className="text-sm font-semibold">Secure Payment</span>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <Headphones className="h-8 w-8 text-primary mb-2" />
-              <span className="text-sm font-semibold">Fast Support</span>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <CreditCard className="h-8 w-8 text-primary mb-2" />
-              <span className="text-sm font-semibold">Trusted Store</span>
-            </div>
+            {TRUST_BADGES.map((badge) => {
+              const Icon = badge.icon;
+              return (
+                <div key={badge.title} className="flex flex-col items-center text-center">
+                  <Icon className="h-8 w-8 text-primary mb-2" />
+                  <span className="text-sm font-semibold">{badge.title}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
 

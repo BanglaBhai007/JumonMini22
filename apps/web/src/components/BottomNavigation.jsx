@@ -2,13 +2,11 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, ShoppingBag, Heart, MessageCircle, ShoppingCart, User } from 'lucide-react';
-import { useCart } from '@/hooks/useCart';
+import { useCartItemCount } from '@/hooks/useCartItemCount';
 
 const BottomNavigation = ({ onCartOpen }) => {
   const location = useLocation();
-  const { cartItems } = useCart();
-  
-  const cartItemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const cartItemCount = useCartItemCount();
 
   const navItems = [
     { icon: Home, label: 'Home', path: '/' },

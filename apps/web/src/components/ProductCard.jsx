@@ -1,56 +1,16 @@
 
-import React, { useCallback, useMemo } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ShoppingCart, Heart, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useCart } from '@/hooks/useCart';
-import { useToast } from '@/hooks/use-toast';
-
-const placeholderImage = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMzc0MTUxIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzlDQTNBRiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPk5vIEltYWdlPC90ZXh0Pgo8L3N2Zz4K";
+import { useProductPricing } from '@/hooks/useProductPricing';
+import { useAddToCart } from '@/hooks/useAddToCart';
+import { PLACEHOLDER_IMAGE } from '@/lib/constants';
 
 const ProductCard = ({ product, index }) => {
-  const { addToCart } = useCart();
-  const { toast } = useToast();
-  const navigate = useNavigate();
-
-  const displayVariant = useMemo(() => product.variants[0], [product]);
-  const hasSale = useMemo(() => displayVariant && displayVariant.sale_price_in_cents !== null, [displayVariant]);
-  const displayPrice = useMemo(() => hasSale ? displayVariant.sale_price_formatted : displayVariant.price_formatted, [displayVariant, hasSale]);
-  const originalPrice = useMemo(() => hasSale ? displayVariant.price_formatted : null, [displayVariant, hasSale]);
-
-  const discountPercent = useMemo(() => {
-    if (!hasSale) return null;
-    const original = displayVariant.price_in_cents;
-    const sale = displayVariant.sale_price_in_cents;
-    return Math.round(((original - sale) / original) * 100);
-  }, [hasSale, displayVariant]);
-
-  const handleAddToCart = useCallback(async (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (product.variants.length > 1) {
-      navigate(`/product/${product.id}`);
-      return;
-    }
-
-    const defaultVariant = product.variants[0];
-
-    try {
-      await addToCart(product, defaultVariant, 1, defaultVariant.inventory_quantity);
-      toast({
-        title: "Added to cart",
-        description: `${product.title} has been added to your cart.`,
-      });
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: error.message,
-        variant: "destructive",
-      });
-    }
-  }, [product, addToCart, toast, navigate]);
+  const { displayPrice, originalPrice, discountPercent } = useProductPricing(product);
+  const handleAddToCart = useAddToCart(product);
 
   return (
     <motion.div
@@ -63,7 +23,7 @@ const ProductCard = ({ product, index }) => {
         <div className="bg-background rounded-2xl shadow-md hover:shadow-xl smooth-transition overflow-hidden border border-border hover:orange-glow-border">
           <div className="relative">
             <img
-              src={product.image || placeholderImage}
+              src={product.image || PLACEHOLDER_IMAGE}
               alt={product.title}
               className="w-full h-56 object-cover group-hover:scale-105 smooth-transition"
             />

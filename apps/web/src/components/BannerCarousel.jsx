@@ -1,7 +1,8 @@
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useAutoAdvance } from '@/hooks/useAutoAdvance';
 
 const slides = [
   {
@@ -15,22 +16,9 @@ const slides = [
 ];
 
 const BannerCarousel = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const { currentIndex: currentSlide, setCurrentIndex: setCurrentSlide, goToNext: nextSlide, goToPrev: prevSlide } = useAutoAdvance(slides.length, 4500);
   const [touchStart, setTouchStart] = useState(0);
   const [touchEnd, setTouchEnd] = useState(0);
-
-  const nextSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev + 1) % slides.length);
-  }, []);
-
-  const prevSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(nextSlide, 4500);
-    return () => clearInterval(interval);
-  }, [nextSlide]);
 
   const handleTouchStart = (e) => {
     setTouchStart(e.targetTouches[0].clientX);

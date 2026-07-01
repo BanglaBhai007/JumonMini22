@@ -1,7 +1,8 @@
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useAutoAdvance } from '@/hooks/useAutoAdvance';
 
 const reviews = [
   {
@@ -27,20 +28,7 @@ const reviews = [
 ];
 
 const CustomerReviewSlider = () => {
-  const [currentReview, setCurrentReview] = useState(0);
-
-  const nextReview = useCallback(() => {
-    setCurrentReview((prev) => (prev + 1) % reviews.length);
-  }, []);
-
-  const prevReview = useCallback(() => {
-    setCurrentReview((prev) => (prev - 1 + reviews.length) % reviews.length);
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(nextReview, 5000);
-    return () => clearInterval(interval);
-  }, [nextReview]);
+  const { currentIndex: currentReview, setCurrentIndex: setCurrentReview, goToNext: nextReview, goToPrev: prevReview } = useAutoAdvance(reviews.length, 5000);
 
   return (
     <div className="py-16 bg-gradient-to-br from-orange-50 to-white">

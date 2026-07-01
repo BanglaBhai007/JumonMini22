@@ -6,7 +6,8 @@ import CategorySlider from '@/components/CategorySlider.jsx';
 import PromotionalOffers from '@/components/PromotionalOffers.jsx';
 import ProductsList from '@/components/ProductsList.jsx';
 import CustomerReviewSlider from '@/components/CustomerReviewSlider.jsx';
-import { CreditCard, Truck, Shield, Headphones } from 'lucide-react';
+import { CreditCard } from 'lucide-react';
+import { TRUST_BADGES, PAYMENT_METHODS } from '@/lib/constants';
 
 const HomePage = () => {
   return (
@@ -67,22 +68,12 @@ const HomePage = () => {
               Payment Methods
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              <div className="bg-gradient-to-br from-pink-500 to-purple-600 rounded-2xl p-6 text-white text-center shadow-lg">
-                <CreditCard className="h-12 w-12 mx-auto mb-3" />
-                <h3 className="font-bold text-lg">bKash</h3>
-              </div>
-              <div className="bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl p-6 text-white text-center shadow-lg">
-                <CreditCard className="h-12 w-12 mx-auto mb-3" />
-                <h3 className="font-bold text-lg">Nagad</h3>
-              </div>
-              <div className="bg-gradient-to-br from-blue-500 to-cyan-600 rounded-2xl p-6 text-white text-center shadow-lg">
-                <CreditCard className="h-12 w-12 mx-auto mb-3" />
-                <h3 className="font-bold text-lg">Credit Card</h3>
-              </div>
-              <div className="bg-gradient-to-br from-green-500 to-teal-600 rounded-2xl p-6 text-white text-center shadow-lg">
-                <CreditCard className="h-12 w-12 mx-auto mb-3" />
-                <h3 className="font-bold text-lg">Bank Transfer</h3>
-              </div>
+              {PAYMENT_METHODS.map((method) => (
+                <div key={method.name} className={`bg-gradient-to-br ${method.gradient} rounded-2xl p-6 text-white text-center shadow-lg`}>
+                  <CreditCard className="h-12 w-12 mx-auto mb-3" />
+                  <h3 className="font-bold text-lg">{method.name}</h3>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -93,34 +84,18 @@ const HomePage = () => {
               Why Choose Us
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              <div className="text-center">
-                <div className="bg-primary/10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                  <Truck className="h-10 w-10 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold text-foreground mb-2">Cash On Delivery</h3>
-                <p className="text-muted-foreground">Pay when you receive your order</p>
-              </div>
-              <div className="text-center">
-                <div className="bg-primary/10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                  <Shield className="h-10 w-10 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold text-foreground mb-2">Secure Payment</h3>
-                <p className="text-muted-foreground">Your transactions are safe with us</p>
-              </div>
-              <div className="text-center">
-                <div className="bg-primary/10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                  <Headphones className="h-10 w-10 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold text-foreground mb-2">Fast Support</h3>
-                <p className="text-muted-foreground">24/7 customer service available</p>
-              </div>
-              <div className="text-center">
-                <div className="bg-primary/10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                  <CreditCard className="h-10 w-10 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold text-foreground mb-2">Trusted Store</h3>
-                <p className="text-muted-foreground">Best ecommerce in Bangladesh</p>
-              </div>
+              {TRUST_BADGES.map((badge) => {
+                const Icon = badge.icon;
+                return (
+                  <div key={badge.title} className="text-center">
+                    <div className="bg-primary/10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                      <Icon className="h-10 w-10 text-primary" />
+                    </div>
+                    <h3 className="text-xl font-bold text-foreground mb-2">{badge.title}</h3>
+                    <p className="text-muted-foreground">{badge.description}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
